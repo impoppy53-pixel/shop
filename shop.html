@@ -1,0 +1,1438 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomMart · ร้านขายของมินิมอล</title>
+
+  <!-- Thai Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #070b12;
+      --bg-2: #0c1220;
+      --panel: rgba(255,255,255,0.06);
+      --panel-strong: rgba(255,255,255,0.10);
+      --border: rgba(255,255,255,0.08);
+      --text: #f4f7ff;
+      --muted: rgba(244,247,255,0.65);
+      --accent: #7c9bff;
+      --accent-2: #63f2d5;
+      --danger: #ff6b6b;
+      --shadow-soft: 0 12px 40px rgba(0,0,0,0.35);
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --glow: 0 0 0 1px rgba(124,155,255,0.08), 0 0 32px rgba(124,155,255,0.18);
+    }
+
+    *{box-sizing:border-box}
+    html, body{height:100%}
+    body{
+      margin:0;
+      font-family: "Prompt", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 450px at 10% 10%, rgba(124,155,255,0.14), transparent 55%),
+        radial-gradient(900px 450px at 90% 20%, rgba(99,242,213,0.10), transparent 55%),
+        radial-gradient(900px 600px at 50% 100%, rgba(124,155,255,0.08), transparent 60%),
+        linear-gradient(180deg, var(--bg), #05070d 60%, #05060a);
+      overflow-x:hidden;
+    }
+
+    /* Top strip */
+    .top-strip{
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent));
+      opacity: 0.9;
+    }
+
+    /* Layout container */
+    .container{
+      width: min(1200px, 92vw);
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(7,11,18,0.9), rgba(7,11,18,0.55));
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      text-decoration:none;
+      color: var(--text);
+    }
+    .brand-badge{
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(255,255,255,0.35), transparent 60%),
+        linear-gradient(135deg, rgba(124,155,255,0.9), rgba(99,242,213,0.9));
+      box-shadow: var(--glow);
+      position: relative;
+    }
+    .brand-badge::after{
+      content:"";
+      position:absolute;
+      inset: 7px;
+      border-radius: 9px;
+      background: rgba(7,11,18,0.35);
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+    .brand-title{
+      font-weight: 650;
+      letter-spacing: 0.3px;
+      font-size: 1.1rem;
+    }
+    .brand-sub{
+      display:block;
+      font-size: .72rem;
+      color: var(--muted);
+      margin-top: -2px;
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content:flex-end;
+    }
+
+    .search-box{
+      display:flex;
+      align-items:center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      min-width: min(420px, 70vw);
+    }
+    .search-box input{
+      flex:1;
+      background: transparent;
+      border: 0;
+      outline: none;
+      color: var(--text);
+      font-size: .95rem;
+    }
+    .search-box input::placeholder{color: rgba(244,247,255,0.45)}
+
+    .filter-select{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: .9rem;
+      cursor:pointer;
+    }
+
+    .btn{
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 500;
+      cursor:pointer;
+      transition: .2s ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,0.18)}
+    .btn:active{transform: translateY(0px) scale(0.99)}
+
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(124,155,255,0.18), rgba(99,242,213,0.14));
+      border-color: rgba(124,155,255,0.35);
+      box-shadow: var(--glow);
+    }
+    .btn-ghost{
+      background: transparent;
+    }
+
+    .cart-btn{
+      position: relative;
+      display:flex;
+      align-items:center;
+      gap: 8px;
+    }
+    .cart-count{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #05070d;
+      font-size: .75rem;
+      font-weight: 650;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.18);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 42px 0 28px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+    .hero-card{
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)),
+        radial-gradient(400px 200px at 20% 20%, rgba(124,155,255,0.16), transparent 60%),
+        radial-gradient(400px 200px at 80% 40%, rgba(99,242,213,0.12), transparent 60%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap: 8px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.10);
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .hero h1{
+      margin: 14px 0 10px;
+      font-size: clamp(1.8rem, 3.1vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: 0.2px;
+    }
+    .hero p{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .hero-cta{
+      display:flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 12px 12px 10px;
+    }
+    .stat .label{
+      font-size: .75rem;
+      color: var(--muted);
+    }
+    .stat .value{
+      font-size: 1.15rem;
+      font-weight: 650;
+      margin-top: 2px;
+    }
+
+    .hero-side{
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      box-shadow: var(--shadow-soft);
+      display:flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .promo{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+    }
+    .promo h3{
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+    .promo p{
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .promo small{
+      color: rgba(244,247,255,0.5);
+    }
+
+    /* Category chips */
+    .chips{
+      display:flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 0 2px;
+    }
+    .chip{
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      font-size: .85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: .18s ease;
+      user-select:none;
+    }
+    .chip.active{
+      color: var(--text);
+      border-color: rgba(124,155,255,0.45);
+      background:
+        linear-gradient(135deg, rgba(124,155,255,0.18), rgba(99,242,213,0.12));
+      box-shadow: var(--glow);
+    }
+
+    /* Section header */
+    .section-head{
+      display:flex;
+      align-items:end;
+      justify-content:space-between;
+      gap: 10px;
+      margin: 26px 0 12px;
+    }
+    .section-head h2{
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: .2px;
+    }
+    .section-head .sub{
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Product grid */
+    .products{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 14px;
+      padding-bottom: 34px;
+    }
+    .product{
+      background:
+        linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+      transition: .18s ease;
+      display:flex;
+      flex-direction: column;
+      min-height: 320px;
+    }
+    .product:hover{
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.18);
+    }
+
+    .thumb{
+      height: 160px;
+      background:
+        radial-gradient(120px 120px at 20% 25%, rgba(124,155,255,0.25), transparent 60%),
+        radial-gradient(160px 120px at 80% 30%, rgba(99,242,213,0.22), transparent 60%),
+        linear-gradient(135deg, #0d1428, #0a0f1c);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      display:flex;
+      align-items:flex-end;
+      padding: 14px;
+    }
+    .thumb .tag{
+      font-size: .72rem;
+      color: #070b12;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.18);
+    }
+
+    .p-body{
+      padding: 14px 14px 12px;
+      display:flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .p-title{
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .p-desc{
+      margin: 0;
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.35;
+      min-height: 2.3em;
+    }
+
+    .p-meta{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .price{
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .price small{
+      font-size: .78rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .rating{
+      display:flex;
+      align-items:center;
+      gap: 6px;
+      color: rgba(244,247,255,0.8);
+      font-size: .82rem;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .p-actions{
+      display:flex;
+      gap: 8px;
+      margin-top: auto;
+    }
+    .btn-add{
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background:
+        linear-gradient(135deg, rgba(124,155,255,0.22), rgba(99,242,213,0.18));
+      border: 1px solid rgba(124,155,255,0.35);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .btn-add:hover{box-shadow: var(--glow)}
+    .btn-detail{
+      padding: 10px 10px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+    }
+
+    /* Footer */
+    footer{
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+      padding: 26px 0 40px;
+    }
+    .foot-grid{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 18px;
+    }
+    .foot-col{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .foot-col h4{
+      margin: 0 0 8px;
+      font-size: 1.02rem;
+    }
+    .foot-col p, .foot-col li{
+      color: var(--muted);
+      font-size: .9rem;
+    }
+    .foot-col ul{
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    /* Cart drawer */
+    .overlay{
+      position: fixed;
+      inset: 0;
+      background: rgba(2,4,10,0.55);
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: .2s ease;
+      z-index: 80;
+    }
+    .overlay.show{
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer{
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100dvh;
+      width: min(420px, 92vw);
+      background:
+        radial-gradient(400px 250px at 20% 10%, rgba(124,155,255,0.10), transparent 55%),
+        radial-gradient(400px 250px at 80% 20%, rgba(99,242,213,0.08), transparent 55%),
+        linear-gradient(180deg, #070b12, #05070d);
+      border-left: 1px solid var(--border);
+      transform: translateX(102%);
+      transition: .25s ease;
+      z-index: 90;
+      display:flex;
+      flex-direction: column;
+      box-shadow: -18px 0 50px rgba(0,0,0,0.45);
+    }
+    .drawer.open{
+      transform: translateX(0);
+    }
+    .drawer-head{
+      padding: 18px 18px 12px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .drawer-head h3{
+      margin: 0;
+      font-size: 1.2rem;
+    }
+    .drawer-body{
+      padding: 14px 18px 0;
+      overflow: auto;
+      flex: 1;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-empty{
+      border: 1px dashed rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.04);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .cart-item{
+      display:grid;
+      grid-template-columns: 56px 1fr;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+    }
+    .cart-thumb{
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      background:
+        radial-gradient(40px 40px at 30% 30%, rgba(124,155,255,0.30), transparent 60%),
+        radial-gradient(40px 40px at 70% 40%, rgba(99,242,213,0.26), transparent 60%),
+        linear-gradient(135deg, #0d1428, #0a0f1c);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .cart-title{
+      margin: 0 0 2px;
+      font-size: .98rem;
+      font-weight: 600;
+    }
+    .cart-sub{
+      color: var(--muted);
+      font-size: .78rem;
+      margin-bottom: 8px;
+    }
+    .cart-row{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .qty{
+      display:flex;
+      align-items:center;
+      gap: 6px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 4px;
+    }
+    .qty button{
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      cursor:pointer;
+      font-weight: 600;
+    }
+    .qty span{
+      min-width: 22px;
+      text-align:center;
+      font-size: .9rem;
+    }
+    .remove{
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,107,107,0.08);
+      color: #ffd5d5;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: .78rem;
+      cursor:pointer;
+    }
+
+    .drawer-foot{
+      border-top: 1px solid var(--border);
+      padding: 14px 18px 18px;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    }
+    .summary{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+      display:grid;
+      gap: 6px;
+    }
+    .sum-row{
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: .92rem;
+    }
+    .sum-row strong{
+      color: var(--text);
+      font-size: 1.06rem;
+    }
+
+    .checkout{
+      display:flex;
+      gap: 8px;
+    }
+    .checkout .btn{
+      flex:1;
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(10px);
+      background:
+        linear-gradient(135deg, rgba(124,155,255,0.18), rgba(99,242,213,0.16)),
+        rgba(255,255,255,0.06);
+      border: 1px solid rgba(124,155,255,0.35);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-soft);
+      opacity: 0;
+      transition: .22s ease;
+      z-index: 120;
+      font-size: .92rem;
+    }
+    .toast.show{
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 1100px){
+      .products{grid-template-columns: repeat(3, minmax(0,1fr));}
+      .hero-grid{grid-template-columns: 1fr;}
+      .hero-side{order: 2;}
+    }
+    @media (max-width: 820px){
+      .products{grid-template-columns: repeat(2, minmax(0,1fr));}
+      .foot-grid{grid-template-columns: 1fr;}
+      .search-box{min-width: 0; width: 100%;}
+      .nav-inner{flex-direction: column; align-items: stretch;}
+      .nav-actions{width: 100%; justify-content: stretch;}
+      .filter-select{flex: 1;}
+    }
+    @media (max-width: 520px){
+      .products{grid-template-columns: 1fr;}
+      .hero-stats{grid-template-columns: 1fr 1fr;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="top-strip"></div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#">
+        <span class="brand-badge"></span>
+        <span>
+          <span class="brand-title">BloomMart</span>
+          <span class="brand-sub">ร้านขายของสไตล์มินิมอล · เดโมหน้าเดียว</span>
+        </span>
+      </a>
+
+      <div class="nav-actions">
+        <div class="search-box">
+          <span style="opacity:.7">🔎</span>
+          <input id="searchInput" type="text" placeholder="ค้นหาสินค้า เช่น แก้วน้ำ, เทียนหอม, สมุด..." />
+        </div>
+
+        <select id="categorySelect" class="filter-select" title="กรองหมวดหมู่">
+          <option value="all">ทุกหมวดหมู่</option>
+        </select>
+
+        <button id="openCartBtn" class="btn btn-primary cart-btn">
+          <span>🛒 ตะกร้า</span>
+          <span id="cartCount" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container hero-grid">
+      <section class="hero-card">
+        <span class="hero-badge">✨ โหมดเดโม · ทำงานได้จริงในไฟล์เดียว</span>
+        <h1>ร้านขายของที่ดูแพง<br/>แต่โค้ดอ่านง่าย และแก้ไขต่อได้ทันที</h1>
+        <p>
+          หน้าเดียวจบ พร้อมระบบค้นหา กรองหมวด และตะกร้าสินค้าแบบ Drawer
+          เหมาะใช้เป็นต้นแบบงานส่งครู / พอร์ต / โปรเจกต์เว็บร้านค้าเบื้องต้น
+        </p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="scrollToProducts">ดูสินค้าแนะนำ</button>
+          <button class="btn btn-ghost" id="randomPick">สุ่มสินค้าเด่น</button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <div class="label">สินค้าทั้งหมด (เดโม)</div>
+            <div class="value" id="statProducts">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">หมวดหมู่</div>
+            <div class="value" id="statCategories">0</div>
+          </div>
+          <div class="stat">
+            <div class="label">โปรส่งฟรี</div>
+            <div class="value">ครบ 999.-</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="hero-side">
+        <div class="promo">
+          <h3>🎁 โปรเปิดร้านเดโม</h3>
+          <p>รับคูปองลด 10% สำหรับสินค้าหมวด “Lifestyle”</p>
+          <small>* โหมดตัวอย่างเพื่อการเรียนรู้</small>
+        </div>
+        <div class="promo">
+          <h3>🚚 ส่งไวแบบสมมติ</h3>
+          <p>สาธิตตรรกะ UI/UX ร้านค้า: สถานะ, การคำนวณราคา, CTA</p>
+        </div>
+        <div class="promo">
+          <h3>🧩 พร้อมต่อยอด</h3>
+          <p>สามารถเชื่อม JSON/Excel/ฐานข้อมูลจริงภายหลังได้</p>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- CATEGORY CHIPS -->
+  <section class="container">
+    <div class="section-head">
+      <div>
+        <h2>หมวดหมู่ยอดนิยม</h2>
+        <div class="sub">คลิกเพื่อกรองสินค้าแบบรวดเร็ว</div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" id="clearFilters">ล้างตัวกรอง</button>
+        <button class="btn" id="sortPrice">เรียงราคา: ต่ำ → สูง</button>
+      </div>
+    </div>
+    <div id="chips" class="chips"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <main class="container" id="productsSection">
+    <div class="section-head">
+      <div>
+        <h2>สินค้าแนะนำ</h2>
+        <div class="sub" id="resultHint">แสดงสินค้าทั้งหมด</div>
+      </div>
+      <div class="sub">อัปเดต UI แบบเรียลไทม์</div>
+    </div>
+
+    <div id="productsGrid" class="products"></div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container foot-grid">
+      <div class="foot-col">
+        <h4>BloomMart · Demo Store</h4>
+        <p>
+          โปรเจกต์หน้าเดียวเพื่อฝึกทำเว็บร้านค้า
+          โครงสร้างตั้งใจให้ “อ่านง่าย แยกส่วนชัด” เพื่อเอาไปพัฒนาต่อ
+        </p>
+      </div>
+      <div class="foot-col">
+        <h4>สิ่งที่มีในหน้านี้</h4>
+        <ul>
+          <li>ค้นหา + กรองหมวดหมู่</li>
+          <li>ตะกร้าสินค้าแบบ Drawer</li>
+          <li>คำนวณยอดรวม + ส่วนลดเดโม</li>
+          <li>Responsive ใช้ได้บนมือถือ</li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>ไอเดียต่อยอด</h4>
+        <ul>
+          <li>เชื่อมข้อมูลจาก JSON/CSV/Excel</li>
+          <li>เพิ่มหน้า Checkout จริง</li>
+          <li>ระบบล็อกอิน/บทบาทผู้ใช้</li>
+          <li>Export ใบเสร็จ PDF</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- OVERLAY + CART DRAWER -->
+  <div id="overlay" class="overlay"></div>
+
+  <aside id="drawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>ตะกร้าสินค้า</h3>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-ghost" id="clearCart">ล้างตะกร้า</button>
+        <button class="btn" id="closeCartBtn">ปิด</button>
+      </div>
+    </div>
+
+    <div id="drawerBody" class="drawer-body">
+      <!-- cart items render here -->
+    </div>
+
+    <div class="drawer-foot">
+      <div class="summary">
+        <div class="sum-row">
+          <span>ยอดรวมสินค้า</span>
+          <span id="sumSubtotal">0 บาท</span>
+        </div>
+        <div class="sum-row">
+          <span>ส่วนลดเดโม</span>
+          <span id="sumDiscount">- 0 บาท</span>
+        </div>
+        <div class="sum-row">
+          <span>ค่าส่ง (เดโม)</span>
+          <span id="sumShipping">0 บาท</span>
+        </div>
+        <div class="sum-row">
+          <span><strong>ยอดสุทธิ</strong></span>
+          <span><strong id="sumTotal">0 บาท</strong></span>
+        </div>
+      </div>
+
+      <div class="checkout">
+        <button class="btn btn-ghost" id="continueShopping">เลือกสินค้าเพิ่ม</button>
+        <button class="btn btn-primary" id="mockCheckout">ชำระเงิน (เดโม)</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // -----------------------------
+    // Demo Data
+    // -----------------------------
+    const PRODUCTS = [
+      {
+        id: "p01",
+        name: "แก้วน้ำเซรามิก Aurora",
+        category: "Kitchen",
+        price: 289,
+        rating: 4.8,
+        tag: "ขายดี",
+        desc: "ผิวด้านโทนอบอุ่น เหมาะกับกาแฟและชาในทุกวัน"
+      },
+      {
+        id: "p02",
+        name: "เทียนหอม Cedar & Mint",
+        category: "Lifestyle",
+        price: 399,
+        rating: 4.6,
+        tag: "ใหม่",
+        desc: "กลิ่นสะอาดสดชื่น ช่วยให้โฟกัสดีขึ้น"
+      },
+      {
+        id: "p03",
+        name: "สมุดโน้ต Soft Grid",
+        category: "Stationery",
+        price: 159,
+        rating: 4.7,
+        tag: "แนะนำ",
+        desc: "กระดาษหนา เขียนลื่น เหมาะสำหรับสรุปบทเรียน"
+      },
+      {
+        id: "p04",
+        name: "ปากกาเจล Midnight",
+        category: "Stationery",
+        price: 79,
+        rating: 4.5,
+        tag: "คุ้มค่า",
+        desc: "หมึกเข้ม แห้งไว เขียนได้ยาวนาน"
+      },
+      {
+        id: "p05",
+        name: "กระเป๋าผ้า Urban Tote",
+        category: "Fashion",
+        price: 249,
+        rating: 4.4,
+        tag: "ยอดนิยม",
+        desc: "จุของได้เยอะ ใช้ได้ทั้งเรียนและเที่ยว"
+      },
+      {
+        id: "p06",
+        name: "หูฟังไร้สาย Breeze",
+        category: "Gadgets",
+        price: 1290,
+        rating: 4.6,
+        tag: "พรีเมียม",
+        desc: "เบสแน่น น้ำหนักเบา เหมาะกับการทำงานและออกกำลัง"
+      },
+      {
+        id: "p07",
+        name: "โคมไฟตั้งโต๊ะ Halo",
+        category: "Home",
+        price: 890,
+        rating: 4.7,
+        tag: "แสงนุ่ม",
+        desc: "ปรับความสว่างได้ ช่วยให้โต๊ะดูมินิมอลขึ้น"
+      },
+      {
+        id: "p08",
+        name: "ขวดน้ำสเตนเลส Frost",
+        category: "Kitchen",
+        price: 349,
+        rating: 4.5,
+        tag: "รักษาอุณหภูมิ",
+        desc: "เก็บความเย็นนาน ดีไซน์เรียบหรู"
+      },
+      {
+        id: "p09",
+        name: "ชุดสกินแคร์ Mini Glow",
+        category: "Lifestyle",
+        price: 590,
+        rating: 4.3,
+        tag: "ของขวัญ",
+        desc: "ชุดเล็กพกง่าย เหมาะให้เป็นของฝาก"
+      },
+      {
+        id: "p10",
+        name: "เมาส์ไร้สาย Nimbus",
+        category: "Gadgets",
+        price: 520,
+        rating: 4.4,
+        tag: "เรียน/ทำงาน",
+        desc: "จับถนัดมือ ประหยัดพลังงาน"
+      },
+      {
+        id: "p11",
+        name: "หมอนอิง Cloud Knit",
+        category: "Home",
+        price: 420,
+        rating: 4.6,
+        tag: "นุ่มมาก",
+        desc: "สัมผัสนุ่ม ผ้าถักลายละเอียด"
+      },
+      {
+        id: "p12",
+        name: "เสื้อยืด Essential Calm",
+        category: "Fashion",
+        price: 390,
+        rating: 4.2,
+        tag: "มินิมอล",
+        desc: "ผ้านุ่ม ระบายอากาศดี ใส่ได้ทุกวัน"
+      }
+    ];
+
+    const CATEGORIES = [...new Set(PRODUCTS.map(p => p.category))];
+
+    // -----------------------------
+    // State
+    // -----------------------------
+    let state = {
+      search: "",
+      category: "all",
+      sort: "none", // none | price-asc | price-desc
+      cart: new Map() // id -> qty
+    };
+
+    // -----------------------------
+    // Elements
+    // -----------------------------
+    const productsGrid = document.getElementById("productsGrid");
+    const searchInput = document.getElementById("searchInput");
+    const categorySelect = document.getElementById("categorySelect");
+    const chipsWrap = document.getElementById("chips");
+    const resultHint = document.getElementById("resultHint");
+    const sortPriceBtn = document.getElementById("sortPrice");
+    const clearFiltersBtn = document.getElementById("clearFilters");
+
+    const statProducts = document.getElementById("statProducts");
+    const statCategories = document.getElementById("statCategories");
+
+    const openCartBtn = document.getElementById("openCartBtn");
+    const closeCartBtn = document.getElementById("closeCartBtn");
+    const overlay = document.getElementById("overlay");
+    const drawer = document.getElementById("drawer");
+    const drawerBody = document.getElementById("drawerBody");
+    const cartCount = document.getElementById("cartCount");
+
+    const sumSubtotal = document.getElementById("sumSubtotal");
+    const sumDiscount = document.getElementById("sumDiscount");
+    const sumShipping = document.getElementById("sumShipping");
+    const sumTotal = document.getElementById("sumTotal");
+
+    const clearCartBtn = document.getElementById("clearCart");
+    const continueShoppingBtn = document.getElementById("continueShopping");
+    const mockCheckoutBtn = document.getElementById("mockCheckout");
+
+    const scrollToProductsBtn = document.getElementById("scrollToProducts");
+    const randomPickBtn = document.getElementById("randomPick");
+
+    const toast = document.getElementById("toast");
+
+    // -----------------------------
+    // Utils
+    // -----------------------------
+    const money = (n) => n.toLocaleString("th-TH") + " บาท";
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      window.clearTimeout(showToast._t);
+      showToast._t = window.setTimeout(() => toast.classList.remove("show"), 1400);
+    }
+
+    function openCart(){
+      overlay.classList.add("show");
+      drawer.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      renderCart();
+    }
+    function closeCart(){
+      overlay.classList.remove("show");
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+    }
+
+    // -----------------------------
+    // Init UI
+    // -----------------------------
+    function init(){
+      // Stats
+      statProducts.textContent = PRODUCTS.length;
+      statCategories.textContent = CATEGORIES.length;
+
+      // Select options
+      CATEGORIES.forEach(c => {
+        const opt = document.createElement("option");
+        opt.value = c;
+        opt.textContent = c;
+        categorySelect.appendChild(opt);
+      });
+
+      // Chips
+      renderChips();
+
+      // Default render
+      renderProducts();
+      updateCartBadge();
+      bindEvents();
+    }
+
+    function renderChips(){
+      chipsWrap.innerHTML = "";
+      const allChip = makeChip("all", "ทั้งหมด");
+      chipsWrap.appendChild(allChip);
+
+      CATEGORIES.forEach(c => {
+        chipsWrap.appendChild(makeChip(c, c));
+      });
+
+      syncChipActive();
+    }
+
+    function makeChip(value, label){
+      const el = document.createElement("span");
+      el.className = "chip";
+      el.dataset.value = value;
+      el.textContent = label;
+      el.addEventListener("click", () => {
+        state.category = value;
+        categorySelect.value = value;
+        syncChipActive();
+        renderProducts();
+      });
+      return el;
+    }
+
+    function syncChipActive(){
+      document.querySelectorAll(".chip").forEach(ch => {
+        ch.classList.toggle("active", ch.dataset.value === state.category);
+      });
+    }
+
+    // -----------------------------
+    // Products Rendering
+    // -----------------------------
+    function getFilteredProducts(){
+      const q = state.search.trim().toLowerCase();
+
+      let list = PRODUCTS.filter(p => {
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        const matchCat = state.category === "all" || p.category === state.category;
+        return matchSearch && matchCat;
+      });
+
+      if(state.sort === "price-asc"){
+        list.sort((a,b) => a.price - b.price);
+      }else if(state.sort === "price-desc"){
+        list.sort((a,b) => b.price - a.price);
+      }
+
+      return list;
+    }
+
+    function renderProducts(){
+      const list = getFilteredProducts();
+      productsGrid.innerHTML = "";
+
+      if(!list.length){
+        productsGrid.innerHTML = `
+          <div class="product" style="grid-column: 1/-1; min-height: 180px;">
+            <div class="p-body">
+              <h3 class="p-title">ไม่พบสินค้า</h3>
+              <p class="p-desc">ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่อื่นดูนะ</p>
+              <div class="p-actions">
+                <button class="btn btn-primary" onclick="document.getElementById('searchInput').focus()">ค้นหาใหม่</button>
+              </div>
+            </div>
+          </div>
+        `;
+        resultHint.textContent = "ไม่พบสินค้าที่ตรงกับตัวกรอง";
+        return;
+      }
+
+      resultHint.textContent =
+        `พบ ${list.length} รายการ` +
+        (state.category !== "all" ? ` · หมวด ${state.category}` : "") +
+        (state.search ? ` · คำค้นหา “${state.search}”` : "");
+
+      list.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "product";
+        card.innerHTML = `
+          <div class="thumb">
+            <span class="tag">${p.tag}</span>
+          </div>
+          <div class="p-body">
+            <h3 class="p-title">${p.name}</h3>
+            <p class="p-desc">${p.desc}</p>
+
+            <div class="p-meta">
+              <div class="price">${money(p.price).replace(" บาท","")} <small>บาท</small></div>
+              <span class="rating">⭐ ${p.rating}</span>
+            </div>
+
+            <div class="p-actions">
+              <button class="btn btn-add" data-add="${p.id}">เพิ่มลงตะกร้า</button>
+              <button class="btn btn-detail" data-detail="${p.id}" title="ดูรายละเอียด">ดู</button>
+            </div>
+          </div>
+        `;
+        productsGrid.appendChild(card);
+      });
+
+      // bind card buttons
+      productsGrid.querySelectorAll("[data-add]").forEach(btn => {
+        btn.addEventListener("click", () => addToCart(btn.dataset.add));
+      });
+      productsGrid.querySelectorAll("[data-detail]").forEach(btn => {
+        btn.addEventListener("click", () => showProductDetail(btn.dataset.detail));
+      });
+    }
+
+    function showProductDetail(id){
+      const p = PRODUCTS.find(x => x.id === id);
+      if(!p) return;
+      showToast(`ดูรายละเอียด: ${p.name}`);
+    }
+
+    // -----------------------------
+    // Cart Logic
+    // -----------------------------
+    function addToCart(id){
+      const qty = state.cart.get(id) || 0;
+      state.cart.set(id, qty + 1);
+      updateCartBadge();
+      showToast("เพิ่มสินค้าแล้ว");
+    }
+
+    function decFromCart(id){
+      const qty = state.cart.get(id) || 0;
+      if(qty <= 1){
+        state.cart.delete(id);
+      }else{
+        state.cart.set(id, qty - 1);
+      }
+      updateCartBadge();
+      renderCart();
+    }
+
+    function incFromCart(id){
+      const qty = state.cart.get(id) || 0;
+      state.cart.set(id, qty + 1);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function removeFromCart(id){
+      state.cart.delete(id);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function clearCart(){
+      state.cart.clear();
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge(){
+      let count = 0;
+      state.cart.forEach(q => count += q);
+      cartCount.textContent = count;
+    }
+
+    function calcSummary(){
+      let subtotal = 0;
+      let lifestyleSum = 0;
+
+      state.cart.forEach((qty, id) => {
+        const p = PRODUCTS.find(x => x.id === id);
+        if(!p) return;
+        const line = p.price * qty;
+        subtotal += line;
+        if(p.category === "Lifestyle") lifestyleSum += line;
+      });
+
+      // Demo discount: 10% on Lifestyle items
+      const discount = Math.round(lifestyleSum * 0.10);
+
+      // Demo shipping: free over 999
+      const shipping = subtotal - discount >= 999 ? 0 : (subtotal === 0 ? 0 : 45);
+
+      const total = Math.max(0, subtotal - discount + shipping);
+
+      return { subtotal, discount, shipping, total };
+    }
+
+    function renderCart(){
+      drawerBody.innerHTML = "";
+
+      if(state.cart.size === 0){
+        drawerBody.innerHTML = `
+          <div class="cart-empty">
+            ตะกร้าของคุณยังว่างอยู่<br/>
+            ลองเลือกสินค้าจากด้านหน้าดูนะ ✨
+          </div>
+        `;
+      }else{
+        state.cart.forEach((qty, id) => {
+          const p = PRODUCTS.find(x => x.id === id);
+          if(!p) return;
+
+          const item = document.createElement("div");
+          item.className = "cart-item";
+          item.innerHTML = `
+            <div class="cart-thumb"></div>
+            <div>
+              <div class="cart-row">
+                <div>
+                  <div class="cart-title">${p.name}</div>
+                  <div class="cart-sub">${p.category} · ⭐ ${p.rating}</div>
+                </div>
+                <button class="remove" data-remove="${p.id}">ลบ</button>
+              </div>
+
+              <div class="cart-row">
+                <div class="qty">
+                  <button data-dec="${p.id}">−</button>
+                  <span>${qty}</span>
+                  <button data-inc="${p.id}">+</button>
+                </div>
+                <div style="font-weight:650">${money(p.price * qty)}</div>
+              </div>
+            </div>
+          `;
+          drawerBody.appendChild(item);
+        });
+
+        drawerBody.querySelectorAll("[data-dec]").forEach(b => {
+          b.addEventListener("click", () => decFromCart(b.dataset.dec));
+        });
+        drawerBody.querySelectorAll("[data-inc]").forEach(b => {
+          b.addEventListener("click", () => incFromCart(b.dataset.inc));
+        });
+        drawerBody.querySelectorAll("[data-remove]").forEach(b => {
+          b.addEventListener("click", () => removeFromCart(b.dataset.remove));
+        });
+      }
+
+      const s = calcSummary();
+      sumSubtotal.textContent = money(s.subtotal);
+      sumDiscount.textContent = "- " + money(s.discount);
+      sumShipping.textContent = money(s.shipping);
+      sumTotal.textContent = money(s.total);
+    }
+
+    // -----------------------------
+    // Events
+    // -----------------------------
+    function bindEvents(){
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        renderProducts();
+      });
+
+      categorySelect.addEventListener("change", (e) => {
+        state.category = e.target.value;
+        syncChipActive();
+        renderProducts();
+      });
+
+      sortPriceBtn.addEventListener("click", () => {
+        if(state.sort === "none"){
+          state.sort = "price-asc";
+          sortPriceBtn.textContent = "เรียงราคา: ต่ำ → สูง";
+        }else if(state.sort === "price-asc"){
+          state.sort = "price-desc";
+          sortPriceBtn.textContent = "เรียงราคา: สูง → ต่ำ";
+        }else{
+          state.sort = "none";
+          sortPriceBtn.textContent = "เรียงราคา: ต่ำ → สูง";
+        }
+        renderProducts();
+      });
+
+      clearFiltersBtn.addEventListener("click", () => {
+        state.search = "";
+        state.category = "all";
+        state.sort = "none";
+        searchInput.value = "";
+        categorySelect.value = "all";
+        sortPriceBtn.textContent = "เรียงราคา: ต่ำ → สูง";
+        syncChipActive();
+        renderProducts();
+        showToast("ล้างตัวกรองแล้ว");
+      });
+
+      openCartBtn.addEventListener("click", openCart);
+      closeCartBtn.addEventListener("click", closeCart);
+      overlay.addEventListener("click", closeCart);
+
+      clearCartBtn.addEventListener("click", () => {
+        clearCart();
+        showToast("ล้างตะกร้าแล้ว");
+      });
+
+      continueShoppingBtn.addEventListener("click", () => {
+        closeCart();
+        document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
+      });
+
+      mockCheckoutBtn.addEventListener("click", () => {
+        const s = calcSummary();
+        if(s.total === 0){
+          showToast("ยังไม่มีสินค้าในตะกร้า");
+          return;
+        }
+        showToast("ชำระเงินสำเร็จ (เดโม)");
+        clearCart();
+      });
+
+      scrollToProductsBtn.addEventListener("click", () => {
+        document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});
+      });
+
+      randomPickBtn.addEventListener("click", () => {
+        const pick = PRODUCTS[Math.floor(Math.random() * PRODUCTS.length)];
+        state.search = pick.name.split(" ")[0];
+        searchInput.value = state.search;
+        renderProducts();
+        showToast(`สุ่มเจอ: ${pick.name}`);
+      });
+
+      // keyboard
+      window.addEventListener("keydown", (e) => {
+        if(e.key === "Escape") closeCart();
+      });
+    }
+
+    // -----------------------------
+    // Start
+    // -----------------------------
+    init();
+  </script>
+</body>
+</html>
